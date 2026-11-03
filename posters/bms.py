@@ -13,20 +13,25 @@ def bms(url: str):
 
         title_match = re.search(r"<title>(.*?)</title>", html, re.IGNORECASE | re.DOTALL)
         movie_title = None
+
         if title_match:
             raw_title = title_match.group(1).strip()
             clean_match = re.search(r"^(.*?\(\d{4}\))", raw_title)
+
             if clean_match:
                 movie_title = clean_match.group(1)
 
-        pattern = r"https://assets-in\.bmscdn\.com/discovery-catalog/events/[^\s\"']+"
+        pattern = r"https://assets-in\.bmscdn\.com/(?:discovery-catalog/events|iedb/movies/images)/[^\s\"']+"
         matches = list(set(re.findall(pattern, html)))
         images = {}
+
         for u in matches:
+            clean_url = re.sub(r"tr:[^/]+/", "", u)
+
             if "landscape" in u:
-                images["landscape"] = u
-            elif "portrait" in u:
-                images["portrait"] = re.sub(r"tr:[^/]+/", "", u)
+                images["landscape"] = clean_url
+            elif "portrait" in u or "thumbnail" in u:
+                images["portrait"] = clean_url
 
         return {
             "title": movie_title,
@@ -40,6 +45,8 @@ def bms(url: str):
 @router.get("/bms")
 def bookmyshow_poster(url: str = Query(..., description="BookMyShow movie URL")):
     result = bms(url)
+
     if "error" in result:
         return JSONResponse(content=result, status_code=400)
+
     return result
