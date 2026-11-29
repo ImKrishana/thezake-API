@@ -151,10 +151,6 @@ curl 'https://your-api.example.com/platforms'</pre></div>
 <section id="metadata">
 <h2>Metadata APIs</h2>
 <div class="card"><h3><span class="method">GET</span><code>/tmdb</code></h3><p>Search for a movie or TV series.</p><div class="codebox"><pre>GET /tmdb?query=Inception</pre></div></div>
-<div class="card"><h3><span class="method">GET</span><code>/imdb</code> and <code>/imdb/{imdb_id}</code></h3><p>Search IMDb by title or ID, or fetch a title by ID.</p><div class="codebox"><pre>GET /imdb?query=Inception
-GET /imdb/tt1375666</pre></div></div>
-<div class="card"><h3><span class="method">GET</span><code>/mydramalist</code> and <code>/mydramalist/{slug}</code></h3><p>Search dramas or retrieve a drama detail page.</p><div class="codebox"><pre>GET /mydramalist?query=Moving
-GET /mydramalist/moving</pre></div></div>
 <div class="card"><h3><span class="method">GET</span><code>/anilist/anime</code></h3><p>Search AniList anime by <code>query</code> or <code>id</code>.</p><h3><span class="method">GET</span><code>/anilist/anime/{anime_id}</code></h3><p>Fetch an AniList anime by ID. The same pattern is available for <code>/anilist/character</code> and <code>/anilist/manga</code>.</p><div class="codebox"><pre>GET /anilist/anime?query=One%20Piece
 GET /anilist/anime/21
 GET /anilist/character?id=40

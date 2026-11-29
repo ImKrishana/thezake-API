@@ -1,4 +1,4 @@
-**Lightweight API that fetches POSTERS from TMDB, IMDb, AniList, and multiple OTT(s) platforms, and Bypass DIRECT LINKS from cloud sites.**
+**Lightweight API that fetches POSTERS from TMDB, AniList, and multiple OTT(s) platforms, and Bypass DIRECT LINKS from cloud sites.**
 
 ## Deployment
 
