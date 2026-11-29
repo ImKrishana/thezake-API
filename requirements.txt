@@ -7,4 +7,3 @@ cloudscraper
 lxml
 cryptography
 niquests
-imdbio

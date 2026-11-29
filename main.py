@@ -5,8 +5,6 @@ from functools import lru_cache
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.responses import FileResponse, JSONResponse, Response
 from anilist import *
-from imdb import *
-from mydramalist import *
 from tmdb import *
 from bypass.DDL import *
 from platforms import *
@@ -237,47 +235,6 @@ async def anilist_manga(
     if not media:
         raise anilist_error("Manga", query or str(id))
     return {"service": "anilist", "type": "manga", "data": manga(media)}
-
-
-@app.get("/mydramalist", tags=["MyDramaList"])
-async def mydramalist_search(query: str = Query(..., description="Drama or movie title")):
-    results = await search_dramas(query)
-    if not results:
-        raise HTTPException(status_code=404, detail={"error": "Drama not found", "query": query})
-    return {
-        "service": "mydramalist",
-        "type": "search",
-        "results": [search_item(item) for item in results],
-    }
-
-
-@app.get("/mydramalist/{slug}", tags=["MyDramaList"])
-async def mydramalist_detail(slug: str):
-    result = await fetch_drama(slug)
-    if not result:
-        raise HTTPException(status_code=404, detail={"error": "Drama not found", "slug": slug})
-    return {"service": "mydramalist", "type": "drama", "data": drama(result)}
-
-
-@app.get("/imdb", tags=["IMDb"])
-async def imdb_search(query: str = Query(..., description="IMDb title or IMDb ID")):
-    value = query.strip()
-    if value.lower().startswith("tt") or value.isdigit():
-        result = await fetch_title(value)
-        if not result:
-            raise HTTPException(status_code=404, detail={"error": "IMDb title not found", "query": query})
-        return {"service": "imdb", "type": "title", "data": title(result)}
-    results = await search_titles(value)
-    if not results:
-        raise HTTPException(status_code=404, detail={"error": "IMDb title not found", "query": query})
-    return {"service": "imdb", "type": "search", "results": results}
-
-@app.get("/imdb/{imdb_id}", tags=["IMDb"])
-async def imdb_detail(imdb_id: str):
-    result = await fetch_title(imdb_id)
-    if not result:
-        raise HTTPException(status_code=404, detail={"error": "IMDb title not found", "id": imdb_id})
-    return {"service": "imdb", "type": "title", "data": title(result)}
 
 
 @app.get("/tmdb", tags=["TMDB"])

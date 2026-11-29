@@ -100,7 +100,7 @@
 <main class="wrap">
     <section class="hero">
         <div class="eyebrow">The Zake API</div>
-        <h1>Poster Scraper DDL Bypasser TMDB/IMDb Anylist MyDramaList</h1>
+        <h1>Poster Scraper DDL Bypasser TMDB AniList</h1>
     </section>
     <section class="grid">
         <article class="panel" id="posters">
@@ -126,21 +126,7 @@
         <div class="error" id="anilistError"></div>
         <div class="output" id="anilistOutput"><div class="output-title">Response</div><pre id="anilistJson"></pre></div>
     </section>
-    <section class="grid wide">
-        <article class="panel" id="mydramalist">
-            <div class="panel-head"><div><h2>MyDramaList</h2></div><span class="badge">PUBLIC</span></div>
-            <div class="field"><label for="mydramalistQuery">Search</label><input id="mydramalistQuery" type="text" placeholder="Moving or Weak Hero Class 1" autocomplete="off"></div>
-            <button id="mydramalistButton" type="button">Get Drama Data</button>
-            <div class="error" id="mydramalistError"></div>
-            <div class="output" id="mydramalistOutput"><div class="output-title">Response</div><pre id="mydramalistJson"></pre></div>
-        </article>
-        <article class="panel" id="imdb">
-            <div class="panel-head"><div><h2>IMDb</h2></div><span class="badge">PUBLIC</span></div>
-            <div class="field"><label for="imdbQuery">Search</label><input id="imdbQuery" type="text" placeholder="Inception or tt1375666" autocomplete="off"></div>
-            <button id="imdbButton" type="button">Get IMDb Data</button>
-            <div class="error" id="imdbError"></div>
-            <div class="output" id="imdbOutput"><div class="output-title">Response</div><pre id="imdbJson"></pre></div>
-        </article>
+    <section class="wide">
         <article class="panel" id="tmdb">
             <div class="panel-head"><div><h2>TMDB</h2></div><span class="badge">WORKER</span></div>
             <div class="field"><label for="tmdbQuery">Search</label><input id="tmdbQuery" type="text" placeholder="Inception or Avatar 2025" autocomplete="off"></div>
@@ -187,16 +173,6 @@
     const anilistError = document.getElementById("anilistError");
     const anilistOutput = document.getElementById("anilistOutput");
     const anilistJson = document.getElementById("anilistJson");
-    const mydramalistQuery = document.getElementById("mydramalistQuery");
-    const mydramalistButton = document.getElementById("mydramalistButton");
-    const mydramalistError = document.getElementById("mydramalistError");
-    const mydramalistOutput = document.getElementById("mydramalistOutput");
-    const mydramalistJson = document.getElementById("mydramalistJson");
-    const imdbQuery = document.getElementById("imdbQuery");
-    const imdbButton = document.getElementById("imdbButton");
-    const imdbError = document.getElementById("imdbError");
-    const imdbOutput = document.getElementById("imdbOutput");
-    const imdbJson = document.getElementById("imdbJson");
     const tmdbQuery = document.getElementById("tmdbQuery");
     const tmdbButton = document.getElementById("tmdbButton");
     const tmdbError = document.getElementById("tmdbError");
@@ -227,30 +203,16 @@
         anilistButton.disabled = true; anilistButton.textContent = "Loading...";
         try { const data = await requestJson("/anilist/" + anilistType.value + "?query=" + encodeURIComponent(query)); anilistJson.textContent = JSON.stringify(data, null, 2); anilistOutput.classList.add("show"); } catch (error) { anilistJson.textContent = JSON.stringify(error.payload || { error: error.message }, null, 2); anilistOutput.classList.add("show"); } finally { anilistButton.disabled = false; anilistButton.textContent = "Get AniList Data"; }
     }
-    async function testMyDramaList() {
-        setError(mydramalistError, ""); mydramalistOutput.classList.remove("show"); const query = mydramalistQuery.value.trim();
-        if (!query) { setError(mydramalistError, "Enter a drama or movie name."); mydramalistQuery.focus(); return; }
-        mydramalistButton.disabled = true; mydramalistButton.textContent = "Loading...";
-        try { const data = await requestJson("/mydramalist?query=" + encodeURIComponent(query)); mydramalistJson.textContent = JSON.stringify(data, null, 2); mydramalistOutput.classList.add("show"); } catch (error) { mydramalistJson.textContent = JSON.stringify(error.payload || { error: error.message }, null, 2); mydramalistOutput.classList.add("show"); } finally { mydramalistButton.disabled = false; mydramalistButton.textContent = "Get Drama Data"; }
-    }
-    async function testImdb() {
-        setError(imdbError, ""); imdbOutput.classList.remove("show"); const query = imdbQuery.value.trim();
-        if (!query) { setError(imdbError, "Enter a movie, series, or IMDb ID."); imdbQuery.focus(); return; }
-        imdbButton.disabled = true; imdbButton.textContent = "Loading...";
-        try { const data = await requestJson("/imdb?query=" + encodeURIComponent(query)); imdbJson.textContent = JSON.stringify(data, null, 2); imdbOutput.classList.add("show"); } catch (error) { imdbJson.textContent = JSON.stringify(error.payload || { error: error.message }, null, 2); imdbOutput.classList.add("show"); } finally { imdbButton.disabled = false; imdbButton.textContent = "Get IMDb Data"; }
-    }
     async function testTmdb() {
         setError(tmdbError, ""); tmdbOutput.classList.remove("show"); const query = tmdbQuery.value.trim();
         if (!query) { setError(tmdbError, "Enter a movie or TV series name."); tmdbQuery.focus(); return; }
         tmdbButton.disabled = true; tmdbButton.textContent = "Loading...";
         try { const data = await requestJson("/tmdb?query=" + encodeURIComponent(query)); tmdbJson.textContent = JSON.stringify(data, null, 2); tmdbOutput.classList.add("show"); } catch (error) { tmdbJson.textContent = JSON.stringify(error.payload || { error: error.message }, null, 2); tmdbOutput.classList.add("show"); } finally { tmdbButton.disabled = false; tmdbButton.textContent = "Get TMDB Data"; }
     }
-    posterButton.addEventListener("click", testPoster); bypassButton.addEventListener("click", testBypass); anilistButton.addEventListener("click", testAnilist); mydramalistButton.addEventListener("click", testMyDramaList); imdbButton.addEventListener("click", testImdb); tmdbButton.addEventListener("click", testTmdb);
+    posterButton.addEventListener("click", testPoster); bypassButton.addEventListener("click", testBypass); anilistButton.addEventListener("click", testAnilist); tmdbButton.addEventListener("click", testTmdb);
     posterUrl.addEventListener("keydown", function (event) { if (event.key === "Enter") testPoster(); });
     bypassUrl.addEventListener("keydown", function (event) { if (event.key === "Enter") testBypass(); });
     anilistQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") testAnilist(); });
-    mydramalistQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") testMyDramaList(); });
-    imdbQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") testImdb(); });
     tmdbQuery.addEventListener("keydown", function (event) { if (event.key === "Enter") testTmdb(); });
 </script>
 </body>
