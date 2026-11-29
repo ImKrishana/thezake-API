@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index af28e12..3481f32 100644
+index af28e1295a2f22f946a127532f5c5c9744f2406c..3481f3265361a492d017763cf305426139497645 100644
 --- a/README.md
 +++ b/README.md
 @@ -1,4 +1,4 @@
@@ -10,7 +10,7 @@ index af28e12..3481f32 100644
  
 diff --git a/imdb/__init__.py b/imdb/__init__.py
 deleted file mode 100644
-index 974e77f..0000000
+index 974e77f5ee4408d945709632b7637e19acd60949..0000000000000000000000000000000000000000
 --- a/imdb/__init__.py
 +++ /dev/null
 @@ -1,4 +0,0 @@
@@ -20,7 +20,7 @@ index 974e77f..0000000
 -__all__ = ["fetch_title", "search_titles", "title"]
 diff --git a/imdb/api.py b/imdb/api.py
 deleted file mode 100644
-index 7504945..0000000
+index 75049455e5fce96f9e38e4b0aa7eedf5fabdc3cd..0000000000000000000000000000000000000000
 --- a/imdb/api.py
 +++ /dev/null
 @@ -1,69 +0,0 @@
@@ -95,7 +95,7 @@ index 7504945..0000000
 -    return _store(key, value)
 diff --git a/imdb/service.py b/imdb/service.py
 deleted file mode 100644
-index 7ea9532..0000000
+index 7ea95324abf39c2c50f45b8367428ecfa5cdec5f..0000000000000000000000000000000000000000
 --- a/imdb/service.py
 +++ /dev/null
 @@ -1,61 +0,0 @@
@@ -161,19 +161,19 @@ index 7ea9532..0000000
 -        "box_office": box_office,
 -    }
 diff --git a/main.py b/main.py
-index b4d4428..282c708 100644
+index fec4309fca3c9e6ebbb60a0d9a8288f1b6e24338..f73cd0bb69754644f1b7afebc0388ddef9f38913 100644
 --- a/main.py
 +++ b/main.py
-@@ -7,8 +7,6 @@ from fastapi import FastAPI, HTTPException, Query
+@@ -5,8 +5,6 @@ from functools import lru_cache
+ from fastapi import FastAPI, HTTPException, Query
  from fastapi.responses import FileResponse, JSONResponse, Response
- from requests import get
  from anilist import *
 -from imdb import *
 -from mydramalist import *
  from tmdb import *
  from bypass.DDL import *
  from platforms import *
-@@ -246,47 +244,6 @@ async def anilist_manga(
+@@ -239,47 +237,6 @@ async def anilist_manga(
      return {"service": "anilist", "type": "manga", "data": manga(media)}
  
  
@@ -223,7 +223,7 @@ index b4d4428..282c708 100644
      result = await resolve(query)
 diff --git a/mydramalist/__init__.py b/mydramalist/__init__.py
 deleted file mode 100644
-index 0fedb2d..0000000
+index 0fedb2d376367ced3d708439009780de4c3f069d..0000000000000000000000000000000000000000
 --- a/mydramalist/__init__.py
 +++ /dev/null
 @@ -1,4 +0,0 @@
@@ -233,7 +233,7 @@ index 0fedb2d..0000000
 -__all__ = ["drama", "fetch_drama", "search_dramas", "search_item"]
 diff --git a/mydramalist/api.py b/mydramalist/api.py
 deleted file mode 100644
-index 0df35f9..0000000
+index 0df35f934fa2428a0dee144c28c9d5cdeac2d60c..0000000000000000000000000000000000000000
 --- a/mydramalist/api.py
 +++ /dev/null
 @@ -1,62 +0,0 @@
@@ -301,7 +301,7 @@ index 0df35f9..0000000
 -    return _store(key, data)
 diff --git a/mydramalist/service.py b/mydramalist/service.py
 deleted file mode 100644
-index 20919d0..0000000
+index 20919d0bf4c5768b3353f5e172525b28a897ae7a..0000000000000000000000000000000000000000
 --- a/mydramalist/service.py
 +++ /dev/null
 @@ -1,49 +0,0 @@
@@ -355,7 +355,7 @@ index 20919d0..0000000
 -        "synopsis": synopsis,
 -    }
 diff --git a/requirements.txt b/requirements.txt
-index 0074b92..9e82b4f 100644
+index 0074b921d89143f407e1f06350bdf6cee8718f41..9e82b4f6023ea9d80a1358de9c6aa1d35cfbb5a8 100644
 --- a/requirements.txt
 +++ b/requirements.txt
 @@ -7,4 +7,3 @@ cloudscraper
@@ -364,7 +364,7 @@ index 0074b92..9e82b4f 100644
  niquests
 -imdbio
 diff --git a/web/docs.html b/web/docs.html
-index 2a806b2..0269ca7 100644
+index 2a806b285b85d0b79447f2e83e21baa47da684f5..0269ca7b75c618f29b8bc0e5d99855e6aa9d6983 100644
 --- a/web/docs.html
 +++ b/web/docs.html
 @@ -151,10 +151,6 @@ curl 'https://your-api.example.com/platforms'</pre></div>
@@ -379,7 +379,7 @@ index 2a806b2..0269ca7 100644
  GET /anilist/anime/21
  GET /anilist/character?id=40
 diff --git a/web/home.html b/web/home.html
-index f9ba08e..98baa24 100644
+index f9ba08e63e4226ee125eab83c17db74301f5fe68..98baa243d0360059b17d064237ae6c1cd7c0ad0b 100644
 --- a/web/home.html
 +++ b/web/home.html
 @@ -100,7 +100,7 @@
@@ -464,7 +464,7 @@ index f9ba08e..98baa24 100644
  </script>
  </body>
 diff --git a/web/supp.html b/web/supp.html
-index e8cec57..61bf8be 100644
+index e8cec573159c8a17c8597529b3c31c2f89c276b6..61bf8beb5ef6eb3f7fc2c5179d8b6d53289f594e 100644
 --- a/web/supp.html
 +++ b/web/supp.html
 @@ -89,7 +89,7 @@
